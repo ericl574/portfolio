@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Eric Liu — Personal Site
 
-## Getting Started
+A clean, premium personal-brand site. Apple-inspired light design with one
+signature touch: a quiet animated atmosphere + kinetic hero. Built with
+Next.js, TypeScript, and Tailwind CSS. Deployable to Vercel with zero config.
 
-First, run the development server:
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Other scripts:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build    # production build
+npm run start    # serve the production build
+npm run lint     # eslint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Editing content
 
-## Learn More
+**All copy and links live in one file:** [`src/content/site.ts`](src/content/site.ts).
 
-To learn more about Next.js, take a look at the following resources:
+- Name, email, hero headline/subline
+- About paragraphs
+- Focus areas (`interests.items`)
+- Projects (`projects.items` — title, blurb, `status`, optional `href`)
+- Social links (`contact.socials` — replace the `#` placeholders with real URLs)
+- Nav links
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+You rarely need to touch the components — just edit the data.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Adding a portrait
 
-## Deploy on Vercel
+`src/components/About.tsx` has a reserved square slot (currently a placeholder).
+Drop an image into `public/` and replace the placeholder `div` with a Next.js
+`<Image>`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+  app/
+    layout.tsx     # fonts, metadata
+    page.tsx       # section composition
+    globals.css    # design tokens + signature atmosphere/grain
+  components/       # Nav, Hero, About, Interests, Projects, Contact, Footer,
+                    # plus Section + Reveal (reusable shells)
+  content/site.ts   # all editable content
+```
+
+## Deploy to Vercel
+
+1. Push this repo to GitHub.
+2. Import it on [vercel.com/new](https://vercel.com/new) — it auto-detects Next.js.
+3. Deploy. No environment variables required.
+
+Update `metadataBase` in `src/app/layout.tsx` to your real domain when you have one.
